@@ -2,13 +2,34 @@ import streamlit as st
 import pickle
 import pandas as pd
 import requests
+from pathlib import Path
 
 def fetch_poster(movie_id):
-    response = requests.get('https://api.themoviedb.org/3/movie/{}?api_key=8265bd1679663a7ea12ac168da84d2e8&language=en-US'.format(movie_id))
+    try:
+        api_key = st.secrets["TMDB_API_KEY"]
 
-    data = response.json()
+        response = requests.get(
+            f"https://api.themoviedb.org/3/movie/{movie_id}",
+            params={
+                "api_key": api_key,
+                "language": "en-US"
+            },
+            timeout=10
+        )
 
-    return "https://image.tmdb.org/t/p/w500/" + data['poster_path']
+        response.raise_for_status()
+        data = response.json()
+
+        poster_path = data.get("poster_path")
+
+        if poster_path:
+            return "https://image.tmdb.org/t/p/w500/" + poster_path
+
+        return None
+
+    except (requests.RequestException, KeyError, ValueError):
+        return None
+
 
 def recommend(movie):
     movie_index = movies[movies['title'] == movie].index[0]
@@ -29,11 +50,17 @@ def recommend(movie):
     return recommended_movies, recommended_posters
 
 
-movies_dict = pickle.load(open('movies_dict.pkl', 'rb'))
-movies = pd.DataFrame(movies_dict)
-# movies_list = movies_list['title'].values
 
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+BASE_DIR = Path(__file__).resolve().parent
+
+with open(BASE_DIR / "movies_dict.pkl", "rb") as file:
+    movies_dict = pickle.load(file)
+
+movies = pd.DataFrame(movies_dict)
+
+with open(BASE_DIR / "similarity.pkl", "rb") as file:
+    similarity = pickle.load(file)
+
 
 st.title("Movies Recommender System")
 
