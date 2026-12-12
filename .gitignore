@@ -1,0 +1,3 @@
+movies-recommender-system/similarity.pkl
+# Ignore large similarity matrices
+**/similarity.pkl

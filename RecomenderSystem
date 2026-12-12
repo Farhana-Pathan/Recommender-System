@@ -1,0 +1,38 @@
+Recommender System is like a salesman in the shop that help the customer to find the right product / suggestions. 
+
+There are two/three types of Recommender System 
+
+1) content Based (Recommends on the basis of similarity of things and content)
+
+2) collaborative filtering (Suggest on the basis of Interest e.g. Two users have same interst, movie watched by one user will get recommended to other users having same interest)
+
+3) Hybrid 
+
+
+
+1) Data Pre-processing
+
+2) Text => Vector (text vectorization)
+
+Text Vectorization Techniques
+1) Bag of words (here we are using this one)
+2) tfidf
+3) word2vec
+
+KNN-
+idea : combine (concatenate) all the tags or word 
+calculte most comman words frequency and extract them
+w1 | w2 | w3 | w4 | ..... | W5000 |
+
+stop words aren't going to be considered
+
+all this will be done using a Library - Sickit learn ==> in particular (sklearn.feature_extraction.text.CountVectorizer)
+max_features = 5000, stop_words= 'english'
+
+# cv.get_feature_names() <= deprecated and removed.
+
+corpus => large text
+
+nltk => used for Stemming in NLP (Natural Language Processing), which is one of the functionalities provided by NLTK.
+
+4806 movies => 4806 vector
