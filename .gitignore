@@ -1,1 +1,10 @@
+
+# Ignore Jupyter temporary files
+.virtual_documents/
+.ipynb_checkpoints/
+
+# Ignore backup folders
+notebooks_backup/
+
+# Ignore large duplicate similarity matrix
 notebooks/similarity.pkl
