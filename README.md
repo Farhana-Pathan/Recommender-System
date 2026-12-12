@@ -169,7 +169,7 @@ The application is deployed using **Streamlit Community Cloud**.
 - Source Code: GitHub
 - API Credentials: Streamlit Secrets
 
-**Live Application:** [Open Movie Recommender System](YOUR_STREAMLIT_APP_URL)
+**Live Application:** [Open Movie Recommender System](https://movie-recommender-system-p1.streamlit.app/)
 
 ## 🔮 Future Enhancements
 
